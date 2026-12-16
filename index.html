@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noa — тихий помощник для вашего дома</title>
+<meta name="description" content="Концепт домашнего робота Noa: складывает бельё, загружает посудомойку, поливает цветы и приносит чай. Лендинг и приложение — SFX Design Studio.">
+<meta property="og:title" content="Noa — тихий помощник для вашего дома">
+<meta property="og:description" content="Концепт домашнего робота и приложения к нему.">
+<meta property="og:image" content="img/noa-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--linen:#f4eee6;--surface:#fbf8f3;--oat:#e7dccd;--walnut:#6b4429;--amber:#f2a541;--amber-soft:#fbe6c4;--ink:#221b16;--muted:#7c6e62;--line:#ddd2c3;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--linen);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--walnut)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .4s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:var(--surface)}
+.btn-amber{background:var(--amber);color:var(--ink)}
+.btn-ghost{border:1.5px solid currentColor}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+.nav.scrolled{background:rgba(244,238,230,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font-family:Literata,Georgia,serif;font-style:italic;font-size:30px;font-weight:500;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.nav ul{list-style:none;display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.75}.nav ul a:hover{opacity:1}
+.nav .btn{padding:11px 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:var(--ink)}
+.hero-img{position:absolute;inset:0;background:url(img/noa-1.webp) 62% 40%/cover;transform:scale(var(--hs,1.08));transform-origin:65% 40%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,238,230,.95) 0%,rgba(244,238,230,.75) 32%,rgba(244,238,230,0) 60%)}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px;opacity:var(--ho,1);transform:translateY(var(--hy,0))}
+.hero h1{font-size:clamp(40px,6vw,84px);line-height:1}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--walnut)}
+.hero p.lead{font-size:clamp(17px,1.5vw,20px);max-width:470px;color:#4a3d33}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{position:absolute;left:0;bottom:36px;display:flex;gap:36px;font-size:14px;color:var(--muted)}
+.hero .facts b{display:block;font-family:Literata,Georgia,serif;font-size:28px;color:var(--ink);font-weight:600}
+
+/* statement */
+.statement{padding:160px 0 120px}
+.statement p{font-family:Literata,Georgia,serif;font-weight:500;font-size:clamp(30px,4.2vw,58px);line-height:1.15;letter-spacing:-.02em;max-width:17em}
+.statement .w{opacity:.14;transition:opacity .3s}
+.statement .w.on{opacity:1}
+
+/* skills */
+.skills{padding:40px 0 120px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:64px}
+.sec-head h2{font-size:clamp(36px,4.6vw,64px);line-height:1}
+.sec-head p{max-width:380px;color:var(--muted)}
+.skill{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:center;margin-bottom:120px}
+.skill:nth-child(even){grid-template-columns:1fr 1.35fr}
+.skill:nth-child(even) .ph{order:2}
+.ph{border-radius:32px;overflow:hidden;clip-path:inset(12% 12% 12% 12% round 32px);transition:clip-path 1.4s var(--ease)}
+.ph img{transform:scale(1.15);transition:transform 1.8s var(--ease);aspect-ratio:16/10;object-fit:cover;width:100%}
+.skill.in .ph{clip-path:inset(0 0 0 0 round 32px)}
+.skill.in .ph img{transform:scale(1)}
+.skill .num{font-family:Literata,Georgia,serif;font-style:italic;font-size:22px;color:var(--walnut)}
+.skill h3{font-size:clamp(28px,3vw,42px);line-height:1.05;margin:10px 0 16px}
+.skill p{color:#4a3d33;font-size:17px;max-width:400px}
+.skill .tag{display:inline-flex;gap:8px;align-items:center;margin-top:22px;padding:8px 14px;border-radius:999px;background:var(--amber-soft);font-weight:700;font-size:13px}
+
+/* meet */
+.meet{background:#e2cbb6;padding:120px 0;border-radius:48px 48px 0 0}
+.meet .stage{position:relative;max-width:980px;margin:0 auto;height:min(980px,130vw)}
+.meet .robot{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%);-webkit-mask-image:radial-gradient(ellipse 48% 56% at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 48% 56% at 50% 46%,#000 62%,transparent 100%)}
+.callout{position:absolute;width:250px;opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.callout.in{opacity:1;transform:none}
+.callout b{display:block;font-size:17px;margin-bottom:4px}
+.callout span{color:#5a4c41;font-size:14px}
+.callout:before{content:"";position:absolute;top:10px;height:1.5px;width:0;background:var(--walnut);transition:width 1s .3s var(--ease)}
+.callout.in:before{width:90px}
+.callout:after{content:"";position:absolute;top:6px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 5px rgba(242,165,65,.25)}
+.callout.l{text-align:right}.callout.l:before{right:-104px}.callout.l:after{right:-114px}
+.callout.r:before{left:-104px}.callout.r:after{left:-114px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.spec{background:rgba(251,248,243,.8);border-radius:24px;padding:24px}
+.spec b{font-family:Literata,Georgia,serif;font-size:44px;font-weight:600;line-height:1;display:block}
+.spec span{color:var(--muted);font-size:14px}
+
+/* app */
+.app{background:var(--ink);color:var(--surface);padding:140px 0;overflow:hidden}
+.app .eyebrow{color:var(--amber)}
+.app .sec-head p{color:#b7aa9d}
+.phones{display:flex;justify-content:center;gap:28px;perspective:1600px}
+.phone{width:280px;flex:none;border-radius:40px;padding:10px;background:#3a2f27;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transition:transform 1.2s var(--ease)}
+.phone img{border-radius:32px}
+.phone:nth-child(1){transform:rotate(-6deg) translateY(60px)}
+.phone:nth-child(3){transform:rotate(6deg) translateY(60px)}
+.phones.in .phone:nth-child(1){transform:rotate(-3deg) translateY(30px)}
+.phones.in .phone:nth-child(3){transform:rotate(3deg) translateY(30px)}
+.app-points{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:96px}
+.app-points h4{font-size:19px;margin-bottom:8px}
+.app-points p{color:#b7aa9d}
+.app-points i{display:block;width:36px;height:36px;border-radius:12px;background:rgba(242,165,65,.18);margin-bottom:16px;position:relative}
+.app-points i:after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--amber)}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:64px 24px 8px;scroll-snap-type:x mandatory}
+.strip img{width:220px;border-radius:26px;scroll-snap-align:center;flex:none}
+
+/* privacy */
+.privacy{padding:140px 0}
+.privacy .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.privacy img{border-radius:36px;aspect-ratio:1;object-fit:cover}
+.privacy ul{list-style:none;display:grid;gap:28px;margin-top:36px}
+.privacy li{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.privacy li i{width:44px;height:44px;border-radius:14px;background:var(--amber-soft);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--walnut)}
+.privacy li b{display:block;font-size:18px;margin-bottom:2px}
+.privacy li span{color:var(--muted)}
+
+/* day */
+.day{padding:40px 0 140px}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative}
+.timeline:before{content:"";position:absolute;left:0;right:0;top:28px;height:2px;background:linear-gradient(90deg,var(--amber) var(--tp,0%),var(--line) var(--tp,0%))}
+.t{padding-top:52px;position:relative}
+.t:before{content:"";position:absolute;top:20px;left:0;width:18px;height:18px;border-radius:50%;background:var(--surface);border:2px solid var(--line);transition:all .4s}
+.t.on:before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 6px rgba(242,165,65,.2)}
+.t time{font-family:Literata,Georgia,serif;font-size:30px;font-weight:600}
+.t p{color:var(--muted);font-size:15px;margin-top:6px}
+
+/* cta */
+.cta{margin:0 24px 24px;border-radius:44px;background:var(--walnut);color:var(--surface);padding:110px 0;position:relative;overflow:hidden}
+.cta:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(var(--amber),transparent 65%);opacity:.35}
+.cta .wrap{position:relative;z-index:1;display:grid;gap:24px;justify-items:start}
+.cta h2{font-size:clamp(40px,6vw,84px);line-height:1}
+.cta p{max-width:520px;color:#ead9c6;font-size:18px}
+footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{font-weight:700;color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+ .nav ul{display:none}
+ .hero:after{background:linear-gradient(0deg,rgba(244,238,230,.97) 30%,rgba(244,238,230,.2) 70%)}
+ .hero .wrap{justify-content:flex-end;padding-bottom:120px}
+ .hero .facts{bottom:28px;gap:24px}
+ .skill,.skill:nth-child(even){grid-template-columns:1fr;gap:28px;margin-bottom:80px}
+ .skill:nth-child(even) .ph{order:0}
+ .sec-head{flex-direction:column;align-items:start}
+ .meet .stage{height:auto}
+ .meet .robot{position:static;transform:none;height:auto;width:min(420px,100%);margin:0 auto}
+ .callout{position:static;width:auto;text-align:left!important;opacity:1;transform:none;padding:14px 0 14px 26px;border-bottom:1px solid #d3c5b3}
+ .callout:before{display:none}.callout:after{left:0!important;right:auto!important;top:20px}
+ .specs{grid-template-columns:repeat(2,1fr)}
+ .phones .phone:nth-child(1),.phones .phone:nth-child(3){display:none}
+ .app-points{grid-template-columns:1fr}
+ .privacy .grid{grid-template-columns:1fr}
+ .timeline{grid-template-columns:1fr;gap:0}
+ .timeline:before{left:8px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--amber) var(--tp,0%),var(--line) var(--tp,0%))}
+ .t{padding:0 0 28px 40px}.t:before{top:8px}
+}
+/* static preview: index.html?shot */
+.shot .hero{height:900px;min-height:0}.shot .rv,.shot .callout{opacity:1;transform:none}.shot .ph{clip-path:none}.shot .ph img{transform:none}.shot .callout:before{width:90px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv,.callout{opacity:1;transform:none}.ph{clip-path:none}.ph img{transform:none}.statement .w{opacity:1}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>noa</a>
+    <ul>
+      <li><a href="#skills">Что умеет</a></li>
+      <li><a href="#meet">Знакомьтесь</a></li>
+      <li><a href="#app">Приложение</a></li>
+      <li><a href="#privacy">Приватность</a></li>
+    </ul>
+    <a class="btn btn-dark" href="#cta">Хочу Noa</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="wrap" id="heroText">
+    <p class="eyebrow">Концепт домашнего робота</p>
+    <h1 class="serif">Тихий помощник<br><em>для вашего дома</em></h1>
+    <p class="lead">Noa складывает бельё, загружает посудомойку, поливает цветы и приносит чай. Спокойно, бережно и по вашему расписанию.</p>
+    <div class="ctas"><a class="btn btn-dark" href="#skills">Что умеет Noa</a><a class="btn btn-ghost" href="#app">Приложение</a></div>
+    <div class="facts"><div><b>158 см</b>рост</div><div><b>6 ч</b>без подзарядки</div><div><b>32 дБ</b>тише разговора</div></div>
+  </div>
+</section>
+
+<section class="statement wrap">
+  <p id="statement">Noa не заменяет людей. Он забирает рутину: бельё, посуду, цветы и пыль на полках. Чтобы вечер снова принадлежал вам.</p>
+</section>
+
+<section class="skills wrap" id="skills">
+  <div class="sec-head rv"><h2 class="serif">Что умеет Noa</h2><p>Каждое дело Noa разбивает на шаги и показывает их в приложении. Видно, что сделано и что осталось.</p></div>
+  <article class="skill">
+    <div class="ph"><img src="img/noa-2.webp" alt="Noa загружает посуду в посудомоечную машину" loading="lazy"></div>
+    <div class="rv"><span class="num">01</span><h3 class="serif">Кухня после завтрака</h3><p>Сам находит грязные тарелки, ополаскивает и расставляет их в посудомойке так, чтобы всё отмылось с первого раза.</p><span class="tag">≈ 15 минут</span></div>
+  </article>
+  <article class="skill">
+    <div class="ph"><img src="img/noa-3.webp" alt="Noa поливает цветы на подоконнике" loading="lazy"></div>
+    <div class="rv"><span class="num">02</span><h3 class="serif">Цветы, которые не забыты</h3><p>Знает каждое растение в доме: кому воды побольше, кому раз в неделю. Поливает по графику, даже когда вы в отпуске.</p><span class="tag">≈ 10 минут</span></div>
+  </article>
+  <article class="skill">
+    <div class="ph"><img src="img/noa-4.webp" alt="Noa приносит чай человеку с книгой" loading="lazy"></div>
+    <div class="rv"><span class="num">03</span><h3 class="serif">Чай к любимой книге</h3><p>Скажите «Noa, чай». Он заварит, как вы любите, и принесёт на ореховом подносе, не пролив ни капли.</p><span class="tag">≈ 5 минут</span></div>
+  </article>
+</section>
+
+<section class="meet" id="meet">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="serif">Знакомьтесь, Noa</h2><p>Не холодный металл, а вещь для дома: вязаный чехол, ореховые суставы и мягкий свет глаз.</p></div>
+    <div class="stage">
+      <img class="robot" src="img/noa-5.webp" alt="Робот Noa в полный рост" loading="lazy">
+      <div class="callout l" style="left:2%;top:7%"><b>Лицо-экран</b><span>Тёплые глаза показывают, чем Noa занят и в каком он настроении</span></div>
+      <div class="callout r" style="right:2%;top:20%"><b>Ореховые суставы</b><span>28 степеней свободы, без острых краёв и щелей</span></div>
+      <div class="callout l" style="left:2%;top:36%"><b>Вязаный чехол</b><span>Снимается и стирается при 30°. Цвета: овёс, графит, шалфей</span></div>
+      <div class="callout r" style="right:2%;top:50%"><b>Мягкие пальцы</b><span>Держат бокал, полотенце и детскую игрушку одинаково бережно</span></div>
+      <div class="callout l" style="left:2%;top:72%"><b>Бесшумный шаг</b><span>32 дБ, Noa не разбудит, даже если убирает ночью</span></div>
+    </div>
+    <div class="specs rv">
+      <div class="spec"><b>158</b><span>см рост</span></div>
+      <div class="spec"><b>34</b><span>кг вес</span></div>
+      <div class="spec"><b>6 ч</b><span>работы без подзарядки</span></div>
+      <div class="spec"><b>2 ч</b><span>до полного заряда на станции</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="sec-head rv"><div><p class="eyebrow">Приложение</p><h2 class="serif" style="margin-top:12px">Всё про Noa в телефоне</h2></div><p>Дайте задачу в два касания, задайте расписание на неделю и смотрите, где Noa сейчас и что он делает.</p></div>
+    <div class="phones" id="phones">
+      <div class="phone"><img src="img/app/app-4.webp" alt="Экран расписания" loading="lazy"></div>
+      <div class="phone"><img src="img/app/app-1.webp" alt="Главный экран приложения" loading="lazy"></div>
+      <div class="phone"><img src="img/app/app-3.webp" alt="Экран выполнения задачи" loading="lazy"></div>
+    </div>
+    <div class="app-points">
+      <div class="rv"><i></i><h4>Задача в два касания</h4><p>Выберите дело, комнату и время. Noa сам оценит, сколько это займёт.</p></div>
+      <div class="rv"><i></i><h4>Видно каждый шаг</h4><p>Прогресс по шагам, а не «робот что-то делает». Можно поставить на паузу или позвать Noa.</p></div>
+      <div class="rv"><i></i><h4>Тихий режим</h4><p>С 22:00 до 07:00 Noa отдыхает на станции и не выходит из неё без вашей команды.</p></div>
+    </div>
+  </div>
+  <div class="strip">
+    <img src="img/app/app-1.webp" alt="Главная" loading="lazy"><img src="img/app/app-2.webp" alt="Новая задача" loading="lazy"><img src="img/app/app-3.webp" alt="Задача идёт" loading="lazy"><img src="img/app/app-4.webp" alt="Расписание" loading="lazy"><img src="img/app/app-5.webp" alt="Мой дом" loading="lazy"><img src="img/app/app-6.webp" alt="Профиль Noa" loading="lazy">
+  </div>
+</section>
+
+<section class="privacy wrap" id="privacy">
+  <div class="grid">
+    <img class="rv" src="img/noa-6.webp" alt="Портрет робота Noa" loading="lazy">
+    <div class="rv">
+      <p class="eyebrow">Приватность</p>
+      <h2 class="serif" style="font-size:clamp(34px,4vw,56px);line-height:1.05;margin-top:12px">Глаза, а не камеры напоказ</h2>
+      <ul>
+        <li><i>1</i><div><b>Камера под шторкой</b><span>Noa ориентируется по датчикам глубины. Камера открывается только по вашей команде.</span></div></li>
+        <li><i>2</i><div><b>Данные остаются дома</b><span>Карта квартиры и голосовые команды хранятся на зарядной станции, а не в облаке.</span></div></li>
+        <li><i>3</i><div><b>Комнаты под замком</b><span>Отметьте в приложении, куда Noa нельзя: детская, кабинет, гардероб.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="day wrap">
+  <div class="sec-head rv"><h2 class="serif">Один день с Noa</h2><p>Пример обычной среды. Расписание вы собираете сами.</p></div>
+  <div class="timeline" id="timeline">
+    <div class="t"><time>07:30</time><p>Кофе к пробуждению</p></div>
+    <div class="t"><time>09:40</time><p>Бельё сложено и разложено по полкам</p></div>
+    <div class="t"><time>13:00</time><p>Посуда после обеда в посудомойке</p></div>
+    <div class="t"><time>17:00</time><p>Цветы политы, балкон тоже</p></div>
+    <div class="t"><time>21:30</time><p>Вечерний порядок и на станцию</p></div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--amber)">Концепт</p>
+    <h2 class="serif">Noa пока живёт<br>только здесь</h2>
+    <p>Это концепт-проект: бренд, лендинг и приложение для домашнего робота. Нужен такой же сайт или приложение для вашего продукта? Напишите.</p>
+    <a class="btn btn-amber" href="https://t.me/Els501">Написать в Telegram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Noa — концепт. Робот, характеристики и данные вымышлены.</span>
+    <span>Дизайн и разработка: <a href="https://taupe-cuchufli-3d793c.netlify.app/">SFX Design Studio</a> · <a href="https://www.threads.com/@elbrussaurov501">Threads</a></span>
+  </div>
+</footer>
+
+<script>
+const shot = location.search.includes('shot'); if (shot) document.documentElement.classList.add('shot');
+const reduce = shot || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav = document.getElementById('nav');
+// split statement into words
+const st = document.getElementById('statement');
+st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+const words = [...st.querySelectorAll('.w')];
+const hero = document.querySelector('.hero'), heroImg = document.getElementById('heroImg'), heroText = document.getElementById('heroText');
+const tl = document.getElementById('timeline'), ts = [...tl.children];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+function onScroll() {
+  const y = scrollY, vh = innerHeight;
+  nav.classList.toggle('scrolled', y > 40);
+  if (reduce) return;
+  const hp = clamp(y / hero.offsetHeight, 0, 1);
+  heroImg.style.setProperty('--hs', 1.08 - hp * 0.08 + hp * 0.1);
+  heroText.style.setProperty('--ho', 1 - hp * 1.4);
+  heroText.style.setProperty('--hy', hp * -80 + 'px');
+  const r = st.getBoundingClientRect();
+  const sp = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0, 1);
+  const n = Math.round(sp * words.length);
+  words.forEach((w, i) => w.classList.toggle('on', i < n));
+  const tr = tl.getBoundingClientRect();
+  const tp = clamp((vh * 0.8 - tr.top) / (tr.height + vh * 0.3), 0, 1);
+  tl.style.setProperty('--tp', tp * 100 + '%');
+  ts.forEach((t, i) => t.classList.toggle('on', tp * ts.length > i + 0.2));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+document.querySelectorAll('.rv,.skill,.callout,#phones').forEach((el, i) => { if (el.classList.contains('callout')) el.style.transitionDelay = (i % 5) * 0.12 + 's'; io.observe(el); });
+if (reduce) { words.forEach(w => w.classList.add('on')); ts.forEach(t => t.classList.add('on')); tl.style.setProperty('--tp', '100%'); }
+</script>
+</body>
+</html>
